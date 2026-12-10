@@ -59,6 +59,27 @@ Findings show up as annotations on the lines of the pull request.
 
 Silence a line with `// rollup5-check-ignore` or `// rollup5-check-ignore <rule-id>` on it or on the line above.
 
+## Plugin index
+
+`data/index.json` lists the 100 most-downloaded Rollup plugins on npm (keyword `rollup-plugin` plus the `@rollup` scope, by weekly downloads). For each one, the latest published tarball is unpacked (no install scripts run) and scanned, `dist/` included. It also records the `peerDependencies.rollup` range and whether it admits 5.
+
+| status | meaning |
+|---|---|
+| `ready` | the peer range admits Rollup 5 and nothing at error or warning level was found |
+| `peer-only` | the code looks fine, but the peer range stops at 4, so npm refuses the install with Rollup 5 |
+| `check` | warnings, e.g. an `ast` returned from `transform` |
+| `breaks` | at least one error-level finding |
+| `no-peer` | no peer range on rollup and nothing found |
+
+First run (2026-12-10, rules from `5.0.0-7`): 38 ready, 26 peer-only, 3 check, 33 no-peer, 0 breaks. All 26 official `@rollup/*` plugins already admit `^5.0.0`. The 26 peer-only plugins add up to 11 % of the weekly downloads of the 100 (rollup-plugin-visualizer alone has 12.7 M).
+
+```sh
+node index/build.js --top 100       # rebuild data/index.json
+node index/changelog.js             # exit 3 + a Markdown report if the 5.0.0 CHANGELOG entry changed
+```
+
+`weekly.yml` does both every Monday and opens an issue labelled `changelog` when Rollup's 5.0.0 entry changes, so the rules get reviewed.
+
 ## Limits
 
 - It uses regular expressions, not a parser. Matching on `id` and `.ast` can give false positives; that is why those rules are `silent` or `warning`, not `error`.

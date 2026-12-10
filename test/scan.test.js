@@ -199,3 +199,10 @@ test('return { attributes } in a helper function outside the hooks is not report
   ].join('\n');
   assert.strictEqual(scanText(src, 'plugin.js').filter((f) => f.rule === 'return-attributes-deprecated').length, 0);
 });
+
+test('cache-json ignores a plugin\'s own cache object (paraglide-js false positive)', () => {
+  const own = "export function plugin() { return { name: 'x', async buildEnd() { const cache = { a: 1 }; await fsp.writeFile(p, JSON.stringify(cache)); } }; }";
+  assert.deepEqual(scanText(own, 'index.js').filter((f) => f.rule === 'cache-json'), []);
+  const rollupCache = "import { rollup } from 'rollup';\nconst bundle = await rollup({ input: 'a.js' });\nconst cache = bundle.cache;\nfs.writeFileSync('c.json', JSON.stringify(cache));";
+  assert.equal(scanText(rollupCache, 'build.js').filter((f) => f.rule === 'cache-json').length, 1);
+});

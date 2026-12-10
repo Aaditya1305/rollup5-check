@@ -1,0 +1,28 @@
+{
+ "sha256": "4de8c572ed35f622ad88707bf22be8d686507cf15c8d06c24d851f9290f29458",
+ "headings": [
+  "BREAKING CHANGES",
+  "General Changes",
+  "Node.js Runtime",
+  "TypeScript",
+  "Manual Chunks",
+  "Import Attributes",
+  "Emitted Assets",
+  "File Operations",
+  "Watch Mode",
+  "Caching",
+  "Plugin Interface Changes",
+  "Module Identity",
+  "Hook Options",
+  "AST Types",
+  "Lazy and Binary ASTs",
+  "Sourcemaps",
+  "File System Access",
+  "Deprecations",
+  "Features",
+  "Bug Fixes",
+  "Pull Requests"
+ ],
+ "bytes": 21660,
+ "checked": "2026-12-10"
+}

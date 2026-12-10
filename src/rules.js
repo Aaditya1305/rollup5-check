@@ -171,6 +171,8 @@ const rules = [
   {
     id: 'cache-json', severity: 'error', section: S.cache, scope: 'any', pr: 6257,
     re: /\bJSON\s*\.\s*stringify\s*\(\s*[\w$.]*\bcache\b/g,
+    // Only when the file reads a Rollup cache (bundle.cache / build.cache): a plugin's own `cache` object is fine.
+    when: /\.\s*cache\b(?!\s*\()/,
     message: () => 'bundle.cache now holds typed arrays (astBuffer) and is no longer JSON-serializable; Rollup 4 caches cannot be read.',
     fix: () => 'v8.serialize / v8.deserialize, and drop old cache files',
   },
