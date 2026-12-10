@@ -1,0 +1,12 @@
+{
+  "name": "rollup5-check",
+  "version": "0.1.0",
+  "description": "Find code in Rollup plugins and rollup.config files that breaks, or silently changes, on Rollup 5. Each finding links to the Rollup PR behind it.",
+  "bin": { "rollup5-check": "bin/rollup5-check.js" },
+  "main": "src/scan.js",
+  "files": ["bin", "src", "action.yml", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=18" },
+  "keywords": ["rollup", "rollup5", "rollup-plugin", "migration", "upgrade", "lint", "github-action"],
+  "license": "MIT"
+}

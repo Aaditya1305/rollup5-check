@@ -1,0 +1,32 @@
+name: Rollup 5 migration check
+description: Annotates code in Rollup plugins and rollup.config files that breaks, or silently changes, on Rollup 5, with a link to the Rollup PR.
+branding:
+  icon: package
+  color: red
+inputs:
+  path:
+    description: Directory or file to scan
+    default: .
+  fail-on:
+    description: error, warning, silent or none
+    default: none
+  silent:
+    description: Also report behaviour changes that give no error (true/false)
+    default: 'true'
+  package:
+    description: Check package.json (peer range of rollup, Node used by CI) (true/false)
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        R5C_PATH: ${{ inputs.path }}
+        R5C_FAIL_ON: ${{ inputs.fail-on }}
+        R5C_SILENT: ${{ inputs.silent }}
+        R5C_PACKAGE: ${{ inputs.package }}
+      run: |
+        args=("$R5C_PATH" --format github --fail-on "$R5C_FAIL_ON")
+        if [ "$R5C_SILENT" = "false" ]; then args+=(--no-silent); fi
+        if [ "$R5C_PACKAGE" = "false" ]; then args+=(--no-package); fi
+        node "$GITHUB_ACTION_PATH/bin/rollup5-check.js" "${args[@]}"
