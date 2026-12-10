@@ -71,14 +71,21 @@ Silence a line with `// rollup5-check-ignore` or `// rollup5-check-ignore <rule-
 | `breaks` | at least one error-level finding |
 | `no-peer` | no peer range on rollup and nothing found |
 
-First run (2026-12-10, rules from `5.0.0-7`): 38 ready, 26 peer-only, 3 check, 33 no-peer, 0 breaks. All 26 official `@rollup/*` plugins already admit `^5.0.0`. The 26 peer-only plugins add up to 11 % of the weekly downloads of the 100 (rollup-plugin-visualizer alone has 12.7 M).
+First run (2026-12-10, rules from `5.0.0-7`): 38 ready, 26 peer-only, 3 check, 33 no-peer, 0 breaks. All 26 official `@rollup/*` plugins already admit `^5.0.0`. The 26 peer-only plugins add up to 9.5 % of the weekly downloads of the 100 (rollup-plugin-visualizer alone has 12.7 M).
 
 ```sh
 node index/build.js --top 100       # rebuild data/index.json
 node index/changelog.js             # exit 3 + a Markdown report if the 5.0.0 CHANGELOG entry changed
 ```
 
-`weekly.yml` does both every Monday and opens an issue labelled `changelog` when Rollup's 5.0.0 entry changes, so the rules get reviewed.
+The index is published at <https://jesusborobia3.github.io/rollup5-check/>: one row per plugin with its status, peer range, weekly downloads and findings (each linked to the Rollup PR behind it), a filter by status and `#<name>` anchors (`@rollup/plugin-json` → `#rollup-plugin-json`). `feed.xml` is an RSS of status changes between weekly runs (a plugin that widens its peer range to `^5`, a new finding…); the first run records none.
+
+```sh
+node index/site.js data site        # build site/ (index.html, feed.xml, index.json, events.json)
+node index/events.js old.json data/index.json   # append status changes to data/events.json
+```
+
+`weekly.yml` does all of this every Monday and opens an issue labelled `changelog` when Rollup's 5.0.0 entry changes, so the rules get reviewed.
 
 ## Limits
 

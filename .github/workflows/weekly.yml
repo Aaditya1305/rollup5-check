@@ -17,7 +17,10 @@ jobs:
           node-version: 22
       - run: npm test
       - name: Rebuild the plugin index
-        run: node index/build.js --top 100
+        run: |
+          cp data/index.json /tmp/index.old.json
+          node index/build.js --top 100
+          node index/events.js /tmp/index.old.json data/index.json
       - name: Check the Rollup 5 CHANGELOG
         id: cl
         run: |
@@ -39,6 +42,6 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
-          git add data/index.json
+          git add data/index.json data/events.json
           git diff --cached --quiet || git commit -m "index: weekly rebuild $(date -u +%F)"
           git push
